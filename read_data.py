@@ -13,18 +13,31 @@
 # print(data.describe())
 
 
- 
+
 import pandas as pd
+
+from sklearn.model_selection import train_test_split
 
 # Read dataset
 data = pd.read_csv("data/students.csv")
 
-# Separate input and output
+# Separate features and labels
 X = data[["study_hours"]]
 Y = data["exam_score"]
 
-print("Input features (X):")
-print(X)
+# Split dataset
+X_train, X_test, Y_train, Y_test = train_test_split(
+    X, Y, test_size=0.2, random_state=42
+)
 
-print("\nOutput labels (Y):")
-print(Y)
+print("Training inputs:")
+print(X_train)
+
+print("\nTesting inputs:")
+print(X_test)
+
+print("\nTraining labels:")
+print(Y_train)
+
+print("\nTesting labels:")
+print(Y_test)
